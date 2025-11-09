@@ -10,7 +10,7 @@ genai.configure(api_key=GEMINI_API_KEY)
 def extract_metadata_with_gemini(image_path: str) -> dict[str, Any]:
     """
     Use Gemini Vision to analyze ONE garment image and return:
-    name, type, color, fabric, style, occassion
+    name, type, color, fabric, style, occasion
 
     This mirrors your friend's get_meta_data() behavior.
     """
@@ -54,17 +54,20 @@ def extract_metadata_with_gemini(image_path: str) -> dict[str, Any]:
 
     # Call Gemini: image + prompt, ask for JSON
     response = model.generate_content(
-        contents=[
-            {
+    contents=[
+        {
+            "inline_data": {
                 "mime_type": "image/jpeg",
                 "data": img_bytes,
-            },
-            prompt,
-        ],
-        generation_config={
-            "response_mime_type": "application/json",
+            }
         },
-    )
+        prompt,
+    ],
+    generation_config={
+        "response_mime_type": "application/json",
+    },
+)
+
 
     # response.text should now be raw JSON
     print(f"Gemini response for {image_path}: {response.text}")
@@ -80,5 +83,5 @@ def extract_metadata_with_gemini(image_path: str) -> dict[str, Any]:
         "color": data.get("color"),
         "fabric": data.get("fabric"),
         "style": data.get("style"),
-        "occasion": data.get("occasion") or data.get("occassion"),
+        "occasion": data.get("occasion") or data.get("occasion"),
     }

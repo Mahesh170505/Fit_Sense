@@ -18,8 +18,11 @@ def register_wardrobe_tools(mcp: FastMCP) -> None:
         - Returns what was stored
         """
         item = get_wardrobe_item(garment_id)
-        image_path = item["image_path"]
 
+        if not item:
+            raise ValueError(f"No wardrobe item found for garment_id={garment_id}")
+
+        image_path = item.get("image_path")
         if not image_path:
             raise ValueError(f"Garment {garment_id} has no image_path set")
 

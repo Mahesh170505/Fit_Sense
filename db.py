@@ -252,7 +252,8 @@ def register_db_tools(mcp: FastMCP) -> None:
         Returns a stylist-style JSON + human-readable recommendation.
         """
         import httpx, datetime, json
-        from google import generativeai as genai
+        import google.generativeai as genai
+
 
         # Step 1: Get wardrobe items
         conn = get_db_connection()
@@ -323,17 +324,16 @@ def register_db_tools(mcp: FastMCP) -> None:
         - Style preference: {style_preference or "modern minimalist"}
 
         Wardrobe:
-        {wardrobe_json}
-
+        {wardrobe_json}"""
+        prompt +="""
         Please return your answer in **valid JSON** with the following fields:
         {{
           "outfit": {{
-            "top": "name of top item",
-            "bottom": "name of bottom item",
-            "outerwear": "optional jacket or layer",
-            "accessories": "optional details"
+            "top": path attribute of the chosen top clothe object,
+            "bottom":  path attribute of the chosen bottom clothe object,
+            "outerwear": path attribute of chosen outerwear cloth object,
+            "accessories": path attribute of chosen accessories cloth object
           }},
-          "stylist_comment": "1-2 sentence human-style fashion tip referencing trends or fit."
         }}
         """
 
